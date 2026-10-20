@@ -26,7 +26,10 @@ if vim.fn.has("nvim-0.12") == 0 then
 	return
 end
 
-require("vim._core.ui2").enable({})
+require("vim._core.ui2").enable()
+if vim.fn.has("nvim-0.13") == 1 then
+	vim.opt.messagesopt:append("pager:<CR>")
+end
 
 require("options")
 require("keymaps")

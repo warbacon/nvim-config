@@ -138,6 +138,7 @@ require("packy").setup({
 				"jsonls",
 				"rust_analyzer",
 				"svelte",
+				"tailwindcss",
 				"tsc",
 				vim.fn.has("win32") == 1 and "powershell_es" or "",
 			})

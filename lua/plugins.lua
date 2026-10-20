@@ -6,7 +6,7 @@ require("packy").setup({
 	-- LIGNITE.NVIM --------------------------------------------------------------------------------
 	{
 		src = "https://github.com/warbacon/lignite.nvim",
-		dir = vim.fs.joinpath(vim.env.HOME .. "Proyectos/lignite.nvim"),
+		dir = vim.fs.joinpath(vim.env.HOME, "Proyectos/lignite.nvim"),
 		config = function()
 			vim.cmd.colorscheme("lignite")
 		end,

@@ -217,7 +217,7 @@ require("packy").setup({
 							["rust-analyzer"] = false,
 						}
 
-						for server in pairs(vim.tbl_keys(vim.lsp._enabled_configs)) do
+						for server in pairs(vim.lsp._enabled_configs) do
 							local package_name = require("mason-lspconfig").get_mappings().lspconfig_to_package[server]
 							if package_name and to_install[package_name] ~= false then
 								to_install[package_name] = true

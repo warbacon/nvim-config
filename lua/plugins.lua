@@ -139,7 +139,9 @@ require("packy").setup({
 				"rust_analyzer",
 				"svelte",
 				"tailwindcss",
+				"tinymist",
 				"tsc",
+				"yamlls",
 				vim.fn.has("win32") == 1 and "powershell_es" or "",
 			})
 		end,

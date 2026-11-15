@@ -389,6 +389,19 @@ require("packy").setup({
 
 	-- RENDER-MARKDOWN.NVIM ------------------------------------------------------------------------
 	{ src = "https://github.com/meanderingprogrammer/render-markdown.nvim" },
+
+	{
+		src = "https://github.com/rachartier/tiny-cmdline.nvim",
+		config = function()
+			vim.o.cmdheight = 0
+
+			require("tiny-cmdline").setup({
+				position = {
+					y = "20%",
+				},
+			})
+		end,
+	},
 })
 
 -- UNDOTREE ----------------------------------------------------------------------------------------

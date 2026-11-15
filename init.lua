@@ -26,9 +26,18 @@ if vim.fn.has("nvim-0.12") == 0 then
 	return
 end
 
-require("vim._core.ui2").enable()
+require("vim._core.ui2").enable({
+	msg = {
+		targets = {
+			default = "msg",
+			lua_error = "cmd",
+			emsg = "cmd",
+		},
+	},
+})
 if vim.fn.has("nvim-0.13") == 1 then
 	vim.opt.messagesopt:append("pager:<CR>")
+	vim.opt.messagesopt:append("timeout:2000")
 end
 
 require("options")

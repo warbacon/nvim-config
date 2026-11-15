@@ -82,6 +82,35 @@ local function buffer_modifiers(bufnr)
 end
 
 ---@return string
+local function recording()
+	local reg = vim.fn.reg_recording()
+	if reg == "" then
+		return ""
+	end
+
+	return "%#ModeMsg#recording @" .. reg .. "%*"
+end
+
+---@return string
+local function search_count()
+	if vim.v.hlsearch == 0 then
+		return ""
+	end
+
+	local ok, count = pcall(vim.fn.searchcount, { maxcount = 999, timeout = 100 })
+	if not ok or vim.tbl_isempty(count) or count.total == 0 then
+		return ""
+	end
+
+	if count.incomplete == 1 then
+		return "%#MoreMsg#[?/??]%*"
+	end
+
+	local total = count.incomplete == 2 and ">" .. count.maxcount or count.total
+	return ("%%#MoreMsg#[%d/%s]%%*"):format(count.current, total)
+end
+
+---@return string
 M.render = function()
 	local winid = vim.g.statusline_winid or 0
 	local is_active = winid == vim.api.nvim_get_current_win()
@@ -94,6 +123,8 @@ M.render = function()
 		buffer_name(bufnr, bufname),
 		buffer_modifiers(bufnr),
 		"%=",
+		is_active and recording() or "",
+		is_active and search_count() or "",
 		is_active and vim.diagnostic.status(bufnr) or "",
 		"%-11.(%l,%c%V%)",
 	}
@@ -140,6 +171,12 @@ M.setup = function()
 	init_highlights()
 	vim.api.nvim_create_autocmd("ColorScheme", {
 		callback = init_highlights,
+	})
+
+	vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+		callback = function()
+			vim.cmd.redrawstatus({ bang = true })
+		end,
 	})
 
 	vim.o.statusline = "%!v:lua.require'statusline'.render()"

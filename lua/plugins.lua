@@ -91,7 +91,9 @@ require("packy").setup({
 				"markdown_inline",
 				"svelte",
 				"toml",
+				"tsx",
 				"typescript",
+				"typst",
 				"xml",
 				"yaml",
 			})

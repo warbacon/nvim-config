@@ -155,6 +155,7 @@ require("packy").setup({
 		config = function()
 			require("conform").setup({
 				formatters_by_ft = {
+					toml = { "taplo" },
 					fish = { "fish_indent" },
 					lua = { "stylua" },
 					["_"] = { "trim_whitespace", "trim_newlines", lsp_format = "prefer" },
